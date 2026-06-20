@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Cocktail Cartel — High-End Bar Catering</title>
+<meta name="description" content="The Cocktail Cartel — luxury mixology & bespoke bar catering. Where every pour tells a story. Pan-India & worldwide since 2015." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0c0b0a;
+    --ink-soft:#141210;
+    --panel:#191512;
+    --cream:#f4efe5;
+    --cream-dim:#cfc7b8;
+    --muted:#9a9182;
+    --gold:#c8a96a;
+    --gold-bright:#e7cf9f;
+    --line:rgba(200,169,106,.28);
+    --serif:'Cormorant Garamond', Georgia, serif;
+    --sans:'Jost', system-ui, -apple-system, sans-serif;
+    --script:'Pinyon Script', cursive;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ink);
+    color:var(--cream);
+    font-family:var(--sans);
+    font-weight:300;
+    line-height:1.65;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--gold);color:var(--ink)}
+
+  .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+
+  .eyebrow{
+    font-family:var(--sans);
+    font-weight:400;
+    letter-spacing:.42em;
+    text-transform:uppercase;
+    font-size:.72rem;
+    color:var(--gold);
+  }
+  h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:.01em;line-height:1.08}
+  .script{font-family:var(--script);color:var(--gold-bright);font-weight:400}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 32px;
+    transition:background .4s ease, padding .4s ease, border-color .4s;
+    border-bottom:1px solid transparent;
+  }
+  nav.scrolled{
+    background:rgba(12,11,10,.82);
+    backdrop-filter:blur(14px);
+    padding:12px 32px;
+    border-bottom:1px solid var(--line);
+  }
+  .brandmark{display:flex;align-items:center;gap:.7rem;font-family:var(--serif);font-size:1.2rem;letter-spacing:.16em;text-transform:uppercase}
+  .brandmark .seal{width:42px;height:42px;border-radius:50%;object-fit:cover;background:var(--cream);flex:0 0 auto;box-shadow:0 0 0 1px var(--line), 0 6px 16px rgba(0,0,0,.4)}
+  .brandmark b{font-weight:500;color:var(--cream)}
+  .brandmark span{color:var(--gold)}
+  .nav-links{display:flex;gap:34px;align-items:center}
+  .nav-links a{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cream-dim);transition:color .3s}
+  .nav-links a:hover{color:var(--gold-bright)}
+  .wa-btn{
+    display:inline-flex;align-items:center;gap:.55rem;
+    background:linear-gradient(135deg,var(--gold),var(--gold-bright));
+    color:#1a1206;font-weight:500;letter-spacing:.06em;
+    padding:11px 20px;border-radius:40px;font-size:.82rem;
+    transition:transform .3s, box-shadow .3s;
+    box-shadow:0 6px 24px rgba(200,169,106,.25);
+  }
+  .wa-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(200,169,106,.4)}
+  .wa-btn svg{width:17px;height:17px;fill:#1a1206}
+  @media(max-width:860px){
+    .nav-links a:not(.wa-btn){display:none}
+    nav{padding:14px 18px}
+    nav.scrolled{padding:10px 18px}
+    .brandmark{font-size:1rem;letter-spacing:.1em;white-space:nowrap}
+    .wa-btn{padding:9px 14px}
+  }
+  @media(max-width:420px){
+    .brandmark{font-size:.85rem;letter-spacing:.06em}
+    .wa-btn .wa-label{display:none}
+    .wa-btn{padding:10px}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;z-index:0}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);filter:saturate(.95) brightness(.62)}
+  .hero-bg::after{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(120% 90% at 20% 30%, rgba(12,11,10,.35), transparent 60%),
+      linear-gradient(180deg, rgba(12,11,10,.55) 0%, rgba(12,11,10,.35) 40%, rgba(12,11,10,.92) 100%);
+  }
+  .hero-inner{position:relative;z-index:2;padding-top:90px}
+  .hero .eyebrow{opacity:0;animation:fadeUp 1s .2s forwards}
+  .hero h1{
+    font-size:clamp(3.2rem,9vw,7.2rem);
+    font-weight:300;line-height:.98;margin:.18em 0 .1em;
+    opacity:0;animation:fadeUp 1s .35s forwards;
+  }
+  .hero h1 em{font-style:normal;display:block;color:var(--gold-bright)}
+  .hero .tagline{font-family:var(--script);font-size:clamp(2.2rem,5vw,3.6rem);color:var(--gold-bright);line-height:1;margin-bottom:.5rem;opacity:0;animation:fadeUp 1s .5s forwards}
+  .hero p.lede{max-width:540px;font-size:1.08rem;color:var(--cream-dim);font-weight:300;margin-bottom:2.2rem;opacity:0;animation:fadeUp 1s .65s forwards}
+  .hero-cta{display:flex;gap:18px;align-items:center;flex-wrap:wrap;opacity:0;animation:fadeUp 1s .8s forwards}
+  .ghost-btn{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--line);padding:13px 26px;border-radius:40px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);transition:border-color .3s,background .3s}
+  .ghost-btn:hover{border-color:var(--gold);background:rgba(200,169,106,.08)}
+  .scroll-hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:3;font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeUp 1s 1.1s forwards}
+  .scroll-hint::after{content:"";width:1px;height:42px;background:linear-gradient(var(--gold),transparent);animation:pulse 2s infinite}
+  @media(max-width:520px){
+    .hero-inner{padding-top:110px}
+    .hero h1{font-size:clamp(2.6rem,12vw,3.4rem)}
+    .hero .tagline{margin-top:.15rem}
+    .hero p.lede{font-size:1rem}
+    .hero-cta{gap:12px}
+  }
+  @keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+
+  /* ---------- MARQUEE STRIP ---------- */
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ink-soft);overflow:hidden;white-space:nowrap;padding:16px 0}
+  .strip-track{display:inline-flex;gap:48px;animation:scroll 38s linear infinite;will-change:transform}
+  .strip-track span{font-family:var(--serif);font-size:1.15rem;letter-spacing:.12em;color:var(--cream-dim);display:inline-flex;align-items:center;gap:48px}
+  .strip-track span::after{content:"✦";color:var(--gold)}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{position:relative}
+  .section-pad{padding:clamp(70px,11vw,140px) 0}
+  .sec-head{margin-bottom:54px;max-width:720px}
+  .sec-head h2{font-size:clamp(2.2rem,5vw,3.6rem);margin:.35em 0 .25em;font-weight:300}
+  .sec-head p{color:var(--cream-dim);font-size:1.05rem;font-weight:300}
+  .gold-rule{width:54px;height:1px;background:var(--gold);margin-top:6px}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+  .about-copy p{color:var(--cream-dim);margin-bottom:1.2rem;font-size:1.06rem}
+  .about-copy strong{color:var(--cream);font-weight:400}
+  .about-media{position:relative}
+  .about-media img{width:100%;border-radius:6px;box-shadow:0 30px 70px rgba(0,0,0,.55);border:1px solid var(--line)}
+  .about-media .frame-tag{position:absolute;bottom:-18px;left:-18px;background:var(--gold);color:var(--ink);font-family:var(--serif);font-style:italic;font-size:1.05rem;padding:10px 20px;border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  @media(max-width:840px){.about-grid{grid-template-columns:1fr;gap:48px}.about-media .frame-tag{left:0}}
+
+  /* ---------- STATS ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:64px;border-top:1px solid var(--line);padding-top:44px}
+  .stat .num{font-family:var(--serif);font-size:clamp(2.4rem,5vw,3.4rem);color:var(--gold-bright);line-height:1}
+  .stat .lbl{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+  @media(max-width:680px){.stats{grid-template-columns:repeat(2,1fr);gap:32px 18px}}
+
+  /* ---------- GALLERY ---------- */
+  .gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;grid-auto-flow:dense}
+  .tile{position:relative;overflow:hidden;border-radius:5px;cursor:pointer;background:var(--panel);min-height:200px}
+  .tile img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.8,.2,1);position:absolute;inset:0}
+  .tile:hover img{transform:scale(1.07)}
+  .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(8,7,6,.85));opacity:.9;transition:opacity .4s}
+  .tile-cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:20px}
+  .tile-cap .k{font-size:.64rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-bright)}
+  .tile-cap .t{font-family:var(--serif);font-size:1.3rem;line-height:1.1;margin-top:3px;color:#fff;transform:translateY(6px);opacity:.92;transition:transform .4s}
+  .tile:hover .tile-cap .t{transform:translateY(0)}
+  /* spans */
+  .c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c3{grid-column:span 3}.c8{grid-column:span 8}
+  .r2{grid-row:span 2}
+  .tall{min-height:430px}.std{min-height:300px}.wide{min-height:300px}
+  @media(max-width:980px){
+    .c3,.c4,.c5{grid-column:span 6}.c6,.c7,.c8{grid-column:span 6}
+    .tall{min-height:340px}
+  }
+  @media(max-width:560px){
+    .gallery{grid-template-columns:1fr;}
+    [class*="c"]{grid-column:span 1 !important}
+    .r2{grid-row:span 1}.tall,.std,.wide{min-height:260px}
+  }
+
+  /* ---------- PILLARS ---------- */
+  .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .pillar{background:var(--ink-soft);padding:38px 30px;transition:background .4s}
+  .pillar:hover{background:var(--panel)}
+  .pillar h3{font-style:italic;font-size:1.7rem;color:var(--gold-bright);margin-bottom:14px}
+  .pillar p{color:var(--cream-dim);font-size:.95rem;font-weight:300}
+  @media(max-width:900px){.pillars{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.pillars{grid-template-columns:1fr}}
+
+  /* ---------- SERVICES ---------- */
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+  .svc{padding:30px 28px;border:1px solid var(--line);border-radius:6px;background:linear-gradient(180deg,var(--ink-soft),var(--ink));transition:transform .4s,border-color .4s}
+  .svc:hover{transform:translateY(-5px);border-color:var(--gold)}
+  .svc .ic{font-size:1.6rem;margin-bottom:14px}
+  .svc h3{font-size:1.4rem;margin-bottom:8px}
+  .svc p{color:var(--cream-dim);font-size:.94rem;font-weight:300}
+  @media(max-width:880px){.services{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.services{grid-template-columns:1fr}}
+
+  /* ---------- TEAM ---------- */
+  .team{display:grid;grid-template-columns:repeat(5,1fr);gap:26px}
+  .member{text-align:center}
+  .member .pic{position:relative;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:1px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.5);margin-bottom:18px}
+  .member .pic img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+  .member:hover .pic img{transform:scale(1.08)}
+  .member .pic::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(231,207,159,.25)}
+  .member .role{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+  .member .name{font-family:var(--serif);font-size:1.35rem;margin:2px 0 6px}
+  .member .bio{font-size:.82rem;color:var(--muted);font-weight:300;line-height:1.5}
+  @media(max-width:920px){.team{grid-template-columns:repeat(3,1fr);gap:34px}}
+  @media(max-width:560px){.team{grid-template-columns:repeat(2,1fr)}}
+
+  /* ---------- MOMENTS PHOTO BAND ---------- */
+  .moments{padding:clamp(60px,8vw,100px) 0 clamp(70px,9vw,120px);overflow:hidden;background:var(--ink-soft);border-top:1px solid var(--line)}
+  .moments .eyebrow{text-align:center;display:block;margin-bottom:38px}
+  .moments-track{display:flex;gap:16px;width:max-content;animation:scroll 55s linear infinite}
+  .moments:hover .moments-track{animation-play-state:paused}
+  .moments-track img{height:300px;width:auto;border-radius:6px;object-fit:cover;flex:0 0 auto;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+  @media(max-width:560px){.moments-track img{height:210px}}
+
+  /* ---------- CTA ---------- */
+  .cta{position:relative;text-align:center;overflow:hidden}
+  .cta-bg{position:absolute;inset:0;z-index:0}
+  .cta-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.34) saturate(.9)}
+  .cta-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 90% at 50% 50%,rgba(12,11,10,.55),rgba(12,11,10,.92))}
+  .cta-inner{position:relative;z-index:2;max-width:720px;margin:0 auto;padding:clamp(40px,6vw,72px) clamp(26px,5vw,64px);border:1px solid var(--line);border-radius:4px;background:linear-gradient(180deg,rgba(20,17,13,.55),rgba(12,11,10,.5));backdrop-filter:blur(3px)}
+  /* gold corner ornaments */
+  .cta-inner::before,.cta-inner::after{content:"";position:absolute;width:26px;height:26px;border:1px solid var(--gold);opacity:.8}
+  .cta-inner::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+  .cta-inner::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+  .cta-seal{width:88px;height:88px;border-radius:50%;object-fit:cover;background:var(--cream);margin:0 auto 22px;box-shadow:0 0 0 1px var(--gold),0 0 0 7px rgba(200,169,106,.12),0 14px 36px rgba(0,0,0,.5)}
+  .cta h2{font-family:var(--serif);font-size:clamp(2.2rem,5.2vw,3.8rem);font-weight:300;margin:.1em 0 .3em;line-height:1.05}
+  .cta h2 em{font-style:italic;color:var(--gold-bright)}
+  .cta p{color:var(--cream-dim);font-size:1.06rem;margin:0 auto 2.2rem;max-width:480px;font-weight:300}
+  .cta-row{display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap}
+  .wa-btn.big{padding:16px 34px;font-size:.95rem}
+  .wa-btn.big svg{width:20px;height:20px}
+  .cta-contact{margin-top:26px;padding-top:22px;border-top:1px solid var(--line);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap}
+  .cta-contact a{color:var(--gold-bright)}
+  .cta-contact .sep{color:var(--line)}
+  .footer-seal{width:64px;height:64px;border-radius:50%;object-fit:cover;background:var(--cream);margin:0 auto 18px;box-shadow:0 0 0 1px var(--line)}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line);padding:46px 0;text-align:center;background:var(--ink)}
+  footer .brandmark{justify-content:center;margin-bottom:14px}
+  footer p{font-size:.8rem;color:var(--muted);letter-spacing:.06em}
+  footer .fline{margin-top:10px;display:flex;gap:22px;justify-content:center;flex-wrap:wrap;font-size:.8rem}
+  footer .fline a{color:var(--cream-dim)}
+  footer .fline a:hover{color:var(--gold-bright)}
+
+  /* reveal — only hidden when JS is active (progressive enhancement, never blank without JS) */
+  .js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1)}
+  .js .reveal.in{opacity:1;transform:none}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;background:rgba(6,5,4,.94);z-index:100;display:none;align-items:center;justify-content:center;padding:30px;cursor:zoom-out}
+  .lb.open{display:flex}
+  .lb img{max-width:92vw;max-height:90vh;border-radius:6px;box-shadow:0 30px 90px rgba(0,0,0,.7)}
+  .lb-close{position:absolute;top:24px;right:30px;color:var(--cream);font-size:2rem;cursor:pointer;line-height:1}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="brandmark"><img class="seal" src="assets/logo-seal.png" alt="The Cocktail Cartel seal"><span><b>The Cocktail</b> <span style="color:var(--gold)">Cartel</span></span></div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experiences">Experiences</a>
+    <a href="#services">Services</a>
+    <a href="#team">Team</a>
+    <a class="wa-btn" href="https://wa.me/917895172096?text=Hi%20Samrat%2C%20I%27d%20love%20to%20enquire%20about%20The%20Cocktail%20Cartel%20for%20my%20event." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.04c-.24.68-1.4 1.3-1.93 1.38-.49.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.82 2.04.89 2.18.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.27.71 1.17 1.53 1.9 1.05.93 1.93 1.22 2.21 1.36.27.14.43.12.59-.07.16-.19.68-.79.86-1.07.18-.27.36-.22.61-.13.25.09 1.59.75 1.86.89.27.14.45.2.52.31.07.12.07.66-.17 1.34z"/></svg>
+      <span class="wa-label">WhatsApp Us</span>
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bg"><img src="assets/op-045.jpg" alt="The Cocktail Cartel bar team at Emirates Palace, Abu Dhabi"></div>
+  <div class="wrap hero-inner">
+    <div class="eyebrow">High-End Bar Catering · Since 2015</div>
+    <h1>The Cocktail Cartel</h1>
+    <div class="tagline">Opulence at play</div>
+    <p class="lede">Luxury mixology for unforgettable events — where every pour tells a story.</p>
+    <div class="hero-cta">
+      <a class="wa-btn big" href="https://wa.me/917895172096?text=Hi%20Samrat%2C%20I%27d%20love%20to%20enquire%20about%20The%20Cocktail%20Cartel%20for%20my%20event." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.04c-.24.68-1.4 1.3-1.93 1.38-.49.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.82 2.04.89 2.18.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.27.71 1.17 1.53 1.9 1.05.93 1.93 1.22 2.21 1.36.27.14.43.12.59-.07.16-.19.68-.79.86-1.07.18-.27.36-.22.61-.13.25.09 1.59.75 1.86.89.27.14.45.2.52.31.07.12.07.66-.17 1.34z"/></svg>
+        Plan My Event
+      </a>
+      <a class="ghost-btn" href="#experiences">See Our Work</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</header>
+
+<!-- CREDENTIAL STRIP -->
+<div class="strip">
+  <div class="strip-track">
+    <span>Pan-India</span><span>United Kingdom</span><span>UAE</span><span>Turkey</span><span>Bahrain</span><span>Qatar</span><span>Jordan</span><span>Thailand</span><span>Featured in WeddingSutra 2025</span><span>Bacardí Legacy × MTV</span>
+    <span>Pan-India</span><span>United Kingdom</span><span>UAE</span><span>Turkey</span><span>Bahrain</span><span>Qatar</span><span>Jordan</span><span>Thailand</span><span>Featured in WeddingSutra 2025</span><span>Bacardí Legacy × MTV</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="section-pad">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <div class="eyebrow">Who We Are</div>
+        <h2 style="font-size:clamp(2rem,4.5vw,3.2rem);margin:.3em 0 .5em">We don't just serve drinks.<br>We serve memories.</h2>
+        <p>A bespoke bar-solutions house since <strong>2015</strong> — beverage catering, flair bartending, custom menus and showstopping setups, taken from <strong>Pan-India to the UK, UAE, Turkey, Bahrain, Qatar, Jordan & Thailand</strong>.</p>
+      </div>
+      <div class="about-media reveal">
+        <img src="assets/op-003.jpg" alt="Bacardí Legacy Competition, mixed by MTV — The Cocktail Cartel">
+        <div class="frame-tag">Bacardí Legacy × MTV</div>
+      </div>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><div class="num">2015</div><div class="lbl">Crafting since</div></div>
+      <div class="stat"><div class="num">8</div><div class="lbl">Countries served</div></div>
+      <div class="stat"><div class="num">500+</div><div class="lbl">Guests, one bar</div></div>
+      <div class="stat"><div class="num">∞</div><div class="lbl">Signature moments</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCES / GALLERY -->
+<section id="experiences" class="section-pad" style="background:var(--ink-soft)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Signature Experiences</div>
+      <h2>A bar that becomes the moment</h2>
+      <div class="gold-rule"></div>
+    </div>
+
+    <div class="gallery reveal">
+      <div class="tile c5 tall" data-full="assets/op-047.jpg">
+        <img src="assets/op-047.jpg" alt="Patrón ice luge with bottle frozen inside">
+        <div class="tile-cap"><div class="k">Ice Luge</div><div class="t">Bottles frozen in sculpted ice</div></div>
+      </div>
+      <div class="tile c4 tall" data-full="assets/op-020.jpg">
+        <img src="assets/op-020.jpg" alt="Crafted ice bar with fruit-infused ice blocks">
+        <div class="tile-cap"><div class="k">Crafted Ice</div><div class="t">Fruit & flower infused blocks</div></div>
+      </div>
+      <div class="tile c3 tall" data-full="assets/op-019.jpg">
+        <img src="assets/op-019.jpg" alt="Smoking clay-pot bespoke cocktail">
+        <div class="tile-cap"><div class="k">Bespoke</div><div class="t">Smoke & matka theatre</div></div>
+      </div>
+
+      <div class="tile c4 std" data-full="assets/op-015.jpg">
+        <img src="assets/op-015.jpg" alt="Cocktail in an engraved gold goblet">
+        <div class="tile-cap"><div class="k">Signature Pour</div><div class="t">Heirloom goblets</div></div>
+      </div>
+      <div class="tile c5 std" data-full="assets/op-022.jpg">
+        <img src="assets/op-022.jpg" alt="Mediterranean gin and fruit bar setup">
+        <div class="tile-cap"><div class="k">Tasteful Bar Setup</div><div class="t">Styled to your mood board</div></div>
+      </div>
+      <div class="tile c3 std" data-full="assets/op-025.jpg">
+        <img src="assets/op-025.jpg" alt="Molecular jelly cocktail shots">
+        <div class="tile-cap"><div class="k">Molecular Rhapsody</div><div class="t">Cocktails as edible art</div></div>
+      </div>
+
+      <div class="tile c3 std" data-full="assets/op-040.jpg">
+        <img src="assets/op-040.jpg" alt="Clementine cup mocktails with rosemary">
+        <div class="tile-cap"><div class="k">Fun Mocktails</div><div class="t">Alcohol-free, all wow</div></div>
+      </div>
+      <div class="tile c5 std" data-full="assets/op-050.jpg">
+        <img src="assets/op-050.jpg" alt="Custom neon and ice bar celebrating a guest">
+        <div class="tile-cap"><div class="k">Themed Bars</div><div class="t">Neon, names & monograms</div></div>
+      </div>
+      <div class="tile c4 std" data-full="assets/op-031.jpg">
+        <img src="assets/op-031.jpg" alt="Hand-carved branded clear ice block">
+        <div class="tile-cap"><div class="k">Crafted Ice</div><div class="t">Hand-carved & monogrammed</div></div>
+      </div>
+
+      <div class="tile c4 std" data-full="assets/op-016.jpg">
+        <img src="assets/op-016.jpg" alt="Cloth-wrapped bespoke drink with custom flag">
+        <div class="tile-cap"><div class="k">Paraphernalia</div><div class="t">Tags, stirrers, edible prints</div></div>
+      </div>
+      <div class="tile c4 std" data-full="assets/op-021.jpg">
+        <img src="assets/op-021.jpg" alt="Fresh juice dispensers for a day event">
+        <div class="tile-cap"><div class="k">Fresh Juices</div><div class="t">Seasonal, cold-pressed</div></div>
+      </div>
+      <div class="tile c4 std" data-full="assets/op-035.jpg">
+        <img src="assets/op-035.jpg" alt="Themed butler serving personalised cocktails">
+        <div class="tile-cap"><div class="k">Themed Service</div><div class="t">Costume & country-specific</div></div>
+      </div>
+
+      <div class="tile c5 std" data-full="assets/op-034.jpg">
+        <img src="assets/op-034.jpg" alt="Instaworthy branded drinks collage">
+        <div class="tile-cap"><div class="k">Instaworthy</div><div class="t">Drinks made to be shared</div></div>
+      </div>
+      <div class="tile c4 std" data-full="assets/op-017.jpg">
+        <img src="assets/op-017.jpg" alt="Hashtag clay-pot signature drink in a luxury lounge">
+        <div class="tile-cap"><div class="k">Custom Hashtags</div><div class="t">Your event, in every glass</div></div>
+      </div>
+      <div class="tile c3 std" data-full="assets/op-018.jpg">
+        <img src="assets/op-018.jpg" alt="Bamboo-served bespoke cocktail">
+        <div class="tile-cap"><div class="k">Bespoke Vessels</div><div class="t">Bamboo, matka & more</div></div>
+      </div>
+
+      <div class="tile c4 tall" data-full="assets/op-043.jpg">
+        <img src="assets/op-043.jpg" alt="Champagne coupe tower with dry ice">
+        <div class="tile-cap"><div class="k">Showstoppers</div><div class="t">Champagne towers & dry ice</div></div>
+      </div>
+      <div class="tile c4 std" data-full="assets/op-029.jpg">
+        <img src="assets/op-029.jpg" alt="Marigolds frozen inside clear ice blocks">
+        <div class="tile-cap"><div class="k">Crafted Ice</div><div class="t">Flowers frozen in clear ice</div></div>
+      </div>
+      <div class="tile c4 std" data-full="assets/op-023.jpg">
+        <img src="assets/op-023.jpg" alt="Molecular cocktail spheres on spoons">
+        <div class="tile-cap"><div class="k">Molecular Rhapsody</div><div class="t">Spheres, gels & textures</div></div>
+      </div>
+
+      <div class="tile c5 std" data-full="assets/op-005.jpg">
+        <img src="assets/op-005.jpg" alt="Mixologist stirring a premium vodka cocktail">
+        <div class="tile-cap"><div class="k">Flair & Technique</div><div class="t">Trained, charismatic bartenders</div></div>
+      </div>
+      <div class="tile c4 std" data-full="assets/op-037.jpg">
+        <img src="assets/op-037.jpg" alt="Cocktail with edible photo print of the couple">
+        <div class="tile-cap"><div class="k">Edible Prints</div><div class="t">Your faces, in the foam</div></div>
+      </div>
+      <div class="tile c3 std" data-full="assets/op-039.jpg">
+        <img src="assets/op-039.jpg" alt="Custom hologram cocktail stirrers">
+        <div class="tile-cap"><div class="k">Custom Stirrers</div><div class="t">Holograms & monograms</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section class="section-pad">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">What We Bring To The Table</div>
+      <h2>Craft you can taste, theatre you can't forget</h2>
+      <div class="gold-rule"></div>
+    </div>
+    <div class="pillars reveal">
+      <div class="pillar"><h3>Modern Mixology</h3><p>Every cocktail matched to your mood, story and crowd.</p></div>
+      <div class="pillar"><h3>Effortless Craft</h3><p>Clean, bold drinks — whether it's 50 guests or 500.</p></div>
+      <div class="pillar"><h3>Smart Affordability</h3><p>Premium experiences, sensible budgets.</p></div>
+      <div class="pillar"><h3>Signature Flavours</h3><p>Himalayan-herb gin, smoked-citrus negronis, espresso sours.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section-pad" style="background:var(--ink-soft)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Services We Offer</div>
+      <h2>One team, every kind of occasion</h2>
+      <div class="gold-rule"></div>
+    </div>
+    <div class="services reveal">
+      <div class="svc"><div class="ic">🍸</div><h3>Custom Cocktail Catering</h3><p>Bespoke menus, your theme.</p></div>
+      <div class="svc"><div class="ic">🧑‍🍳</div><h3>Trained Mixologists</h3><p>Classic to contemporary.</p></div>
+      <div class="svc"><div class="ic">🎭</div><h3>Themed Bar Service</h3><p>Tiki to speakeasy, fully styled.</p></div>
+      <div class="svc"><div class="ic">🍹</div><h3>Mocktail Bars</h3><p>Crafted alcohol-free experiences.</p></div>
+      <div class="svc"><div class="ic">💍</div><h3>Weddings & Corporate</h3><p>Every kind of celebration.</p></div>
+      <div class="svc"><div class="ic">📐</div><h3>Bar Consultancy</h3><p>Design & beverage programs.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" class="section-pad">
+  <div class="wrap">
+    <div class="sec-head reveal" style="text-align:center;margin-left:auto;margin-right:auto">
+      <div class="eyebrow">Our Team of Celebrity Mixologists</div>
+      <h2>The people behind the pour</h2>
+    </div>
+    <div class="team reveal">
+      <div class="member">
+        <div class="pic"><img src="assets/brand-008.jpg" alt="Samrat Anand"></div>
+        <div class="role">Founder & CEO</div>
+        <div class="name">Samrat Anand</div>
+        <div class="bio">Turns gatherings into unforgettable moments.</div>
+      </div>
+      <div class="member">
+        <div class="pic"><img src="assets/brand-009.jpg" alt="Anupama Sharma"></div>
+        <div class="role">Mixologist</div>
+        <div class="name">Anupama Sharma</div>
+        <div class="bio">10+ years of cocktail storytelling.</div>
+      </div>
+      <div class="member">
+        <div class="pic"><img src="assets/brand-010.jpg" alt="Rupesh Sharma"></div>
+        <div class="role">Senior Mixologist</div>
+        <div class="name">Rupesh Sharma</div>
+        <div class="bio">A decade of beverage innovation.</div>
+      </div>
+      <div class="member">
+        <div class="pic"><img src="assets/brand-011.jpg" alt="Bipasha Debbarma"></div>
+        <div class="role">Mixologist</div>
+        <div class="name">Bipasha Debbarma</div>
+        <div class="bio">Immersive drink experiences.</div>
+      </div>
+      <div class="member">
+        <div class="pic"><img src="assets/brand-012.jpg" alt="Agam Tej Singh Puri"></div>
+        <div class="role">Head Mixologist</div>
+        <div class="name">Agam Tej Singh Puri</div>
+        <div class="bio">15+ years, menus & luxury events.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOMENTS -->
+<section class="moments">
+  <span class="eyebrow">From Our Events</span>
+  <div class="moments-track">
+    <img src="assets/op-044.jpg" alt="Team in custom floral aprons">
+    <img src="assets/op-008.jpg" alt="Mixologist at a floral bar setup">
+    <img src="assets/op-042.jpg" alt="Mocktails served in peppers and coconuts">
+    <img src="assets/op-026.jpg" alt="Jelly cocktail wedges on a tiered stand">
+    <img src="assets/op-009.jpg" alt="Mixologist presenting a cocktail">
+    <img src="assets/op-028.jpg" alt="Lemon-infused clear ice cubes">
+    <img src="assets/brand-013.jpg" alt="Memory-tag styling with florals and wine">
+    <img src="assets/op-022.jpg" alt="Mediterranean gin and fruit bar">
+    <!-- duplicate for seamless loop -->
+    <img src="assets/op-044.jpg" alt="" aria-hidden="true">
+    <img src="assets/op-008.jpg" alt="" aria-hidden="true">
+    <img src="assets/op-042.jpg" alt="" aria-hidden="true">
+    <img src="assets/op-026.jpg" alt="" aria-hidden="true">
+    <img src="assets/op-009.jpg" alt="" aria-hidden="true">
+    <img src="assets/op-028.jpg" alt="" aria-hidden="true">
+    <img src="assets/brand-013.jpg" alt="" aria-hidden="true">
+    <img src="assets/op-022.jpg" alt="" aria-hidden="true">
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta section-pad">
+  <div class="cta-bg"><img src="assets/op-046.jpg" alt="The Cocktail Cartel team at a luxury wedding"></div>
+  <div class="wrap cta-inner reveal">
+    <img class="cta-seal" src="assets/logo-seal.png" alt="The Cocktail Cartel">
+    <div class="eyebrow">By Appointment · Pan-India & Worldwide</div>
+    <h2>Let's design your<br><em>signature</em> evening.</h2>
+    <p>Share your date, venue and vision — we'll craft the bar, the menu and every moment around it.</p>
+    <div class="cta-row">
+      <a class="wa-btn big" href="https://wa.me/917895172096?text=Hi%20Samrat%2C%20I%27d%20love%20to%20enquire%20about%20The%20Cocktail%20Cartel%20for%20my%20event." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.04c-.24.68-1.4 1.3-1.93 1.38-.49.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.82 2.04.89 2.18.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.27.71 1.17 1.53 1.9 1.05.93 1.93 1.22 2.21 1.36.27.14.43.12.59-.07.16-.19.68-.79.86-1.07.18-.27.36-.22.61-.13.25.09 1.59.75 1.86.89.27.14.45.2.52.31.07.12.07.66-.17 1.34z"/></svg>
+        WhatsApp Samrat Anand
+      </a>
+    </div>
+    <div class="cta-contact">
+      <a href="tel:+917895172096">+91 78951 72096</a>
+      <span class="sep">·</span>
+      <a href="https://www.instagram.com/thecocktail.cartel_" target="_blank" rel="noopener">@thecocktail.cartel_</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <img class="footer-seal" src="assets/logo-seal.png" alt="The Cocktail Cartel seal">
+  <div class="brandmark" style="justify-content:center"><b>The Cocktail</b> <span>Cartel</span></div>
+  <p>High-End Bar Catering Service · Bespoke Bar Solutions · Since 2015</p>
+  <div class="fline">
+    <a href="https://wa.me/917895172096" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="tel:+917895172096">+91 78951 72096</a>
+    <a href="https://www.instagram.com/thecocktail.cartel_" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb"><span class="lb-close">×</span><img id="lb-img" src="" alt=""></div>
+
+<script>
+  // mark JS active so reveal styles apply (without JS, all content stays visible)
+  document.documentElement.classList.add('js');
+
+  // nav scroll state
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+
+  // reveal on scroll (with fallback if IntersectionObserver is unavailable)
+  const reveals=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+    reveals.forEach(el=>io.observe(el));
+  } else {
+    reveals.forEach(el=>el.classList.add('in'));
+  }
+
+  // lightbox
+  const lb=document.getElementById('lb'),lbImg=document.getElementById('lb-img');
+  document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>{
+    lbImg.src=t.dataset.full;lb.classList.add('open');
+  }));
+  lb.addEventListener('click',()=>lb.classList.remove('open'));
+  addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+</script>
+</body>
+</html>
